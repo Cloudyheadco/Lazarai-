@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>GHOSTWALL_x · Lazarai</title>
+<meta name="description" content="GHOSTWALL_x is a Windows tray app that stops programs on your PC from sending data to AI services. Fully on-device: no cloud, no accounts, no telemetry. In beta.">
+<link rel="canonical" href="https://lazarai.io/ghostwall">
+<meta property="og:site_name" content="Lazarai">
+<meta property="og:title" content="GHOSTWALL_x · Lazarai">
+<meta property="og:description" content="GHOSTWALL_x is a Windows tray app that stops programs on your PC from sending data to AI services. Fully on-device: no cloud, no accounts, no telemetry. In beta.">
+<meta property="og:url" content="https://lazarai.io/ghostwall">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="night" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><b class="cursor-glow" id="glow"></b></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="mark" href="/" aria-label="Lazarai home">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M42 14v176" stroke="#1F6FEB" stroke-width="11"/><path d="M14 60h56" stroke="#1F6FEB" stroke-width="11"/><circle cx="42" cy="60" r="13" fill="#FAFCFF" stroke="#0A1A2F" stroke-width="6"/><polygon fill="#0A1A2F" points="74,190 80,130 94,98 96,92 98,22 120,80 132,82 142,93 180,103 187,110 185,119 176,123 166,131 138,135 124,147 122,190"/><polygon fill="#1C3150" points="94,98 120,80 132,82 142,93 138,135 124,147 110,112"/><polygon fill="#13243D" points="142,93 180,103 176,123 138,135"/><polygon fill="#13243D" points="80,130 94,98 110,112 124,147 122,190 74,190"/><polygon fill="#5A9BFF" points="124,88 134,85 131,92"/><polygon fill="#5A9BFF" points="148,121 177,122 166,131 142,133"/><polygon fill="#5A9BFF" points="122,160 123,149 138,136"/><polygon fill="#0A1A2F" points="180,103 187,110 185,119 179,117"/><polygon fill="#FAFCFF" points="131,98 138,94 146,98 138,101"/><polygon fill="#FAFCFF" opacity=".85" points="101,40 113,77 103,84"/></svg>
+      LAZARAI
+    </a>
+    <ul id="menu">
+      <li><a href="/nero">Project Nero</a></li>
+      <li><a href="/ghostwall" aria-current="page">GHOSTWALL_x</a></li>
+      <li><a href="/social">Social</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <a class="cta" href="#waitlist">Waitlist</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero sub" id="hero">
+    <div class="wrap">
+      <div class="eyebrow">02 · Protect</div>
+      <h1><span class="line"><span>What they can't see,</span></span><span class="line"><span>they can't <em>take.</em></span></span></h1>
+      <p class="lede">GHOSTWALL_x is a Windows tray app that stops the programs on your PC from quietly sending your data to AI services. Everything runs on your device. No cloud, no accounts, no telemetry.</p>
+      <div class="meta"><span class="status">Beta</span><span class="status plain">Windows first · more platforms planned</span></div>
+      <div class="actions"><a class="btn" href="#waitlist">Join the beta waitlist <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="vital" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="base" d="M0 30H430l14-5 12 5h10l9-24 12 44 10-30 8 10H640l14-5 12 5h10l9-24 12 44 10-30 8 10H1200"/><path class="beat" d="M0 30H430l14-5 12 5h10l9-24 12 44 10-30 8 10H640l14-5 12 5h10l9-24 12 44 10-30 8 10H1200"/></svg></div>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">How you use it</div>
+          <h2 class="rv">Three moves, all <em>yours.</em></h2>
+        </div>
+        <p class="rv">It works inside Windows itself, through the Windows Filtering Platform, and everything it does stays on your device.</p>
+      </div>
+
+      <div class="stack" id="stack">
+        <article class="layer" style="--i:0">
+          <div>
+            <div class="step">Step 1 of 3 · Choose</div>
+            <h3>Pick what gets cut off.</h3>
+            <p>Turn each AI service on or off from the tray: OpenAI, Anthropic, Google Gemini, Microsoft Copilot and Perplexity. Optional "Also block browsers" mode covers your browsers and extensions too.</p>
+          </div>
+          <div class="term"><div class="dots"><i></i><i></i><i></i></div><pre><span class="dim">GHOSTWALL_x · tray</span>
+OpenAI              <span class="no">● blocked</span>
+Anthropic           <span class="no">● blocked</span>
+Google Gemini       <span class="no">● blocked</span>
+Microsoft Copilot   <span class="ok">○ allowed</span>
+Perplexity          <span class="no">● blocked</span>
+<span class="dim">Also block browsers  off</span></pre></div>
+        </article>
+
+        <article class="layer" style="--i:1">
+          <div>
+            <div class="step">Step 2 of 3 · Block</div>
+            <h3>Stopped inside Windows.</h3>
+            <p>GHOSTWALL_x uses the Windows Filtering Platform to refuse new outgoing connections from the apps on your PC to the services you've blocked. Everything else keeps working normally.</p>
+          </div>
+          <div class="term"><div class="dots"><i></i><i></i><i></i></div><pre><span class="dim">PS&gt;</span> Invoke-WebRequest https://api.openai.com
+  <span class="no">✕ connection blocked</span> <span class="dim">· GHOSTWALL_x</span>
+<span class="dim">PS&gt;</span> Invoke-WebRequest https://example.com
+  <span class="ok">✓ 200 OK</span></pre></div>
+        </article>
+
+        <article class="layer" style="--i:2">
+          <div>
+            <div class="step">Step 3 of 3 · Leave no trace</div>
+            <h3>Nothing leaves. Nothing lingers.</h3>
+            <p>No cloud, no account, no telemetry. Block rules are temporary and disappear when the app quits, so a bug can't leave your PC stuck. Turn on "Start with Windows" and it comes back at login.</p>
+          </div>
+          <div class="term"><div class="dots"><i></i><i></i><i></i></div><pre><span class="dim">ghostwall · privacy</span>
+cloud               <span class="ok">none</span>
+account             <span class="ok">none</span>
+telemetry           <span class="ok">none</span>
+rules               <span class="k">removed on exit</span>
+start with Windows  <span class="k">optional</span></pre></div>
+        </article>
+      </div>
+
+      <div class="beta rv">
+        <div class="eyebrow">How it works</div>
+        <ul>
+          <li>GHOSTWALL_x runs entirely on your PC. There's no cloud service, no account and no telemetry.</li>
+          <li>It sets block rules inside Windows itself, through the Windows Filtering Platform.</li>
+          <li>It refuses outgoing connections from the apps on your PC to the AI services you choose: OpenAI, Anthropic, Google Gemini, Microsoft Copilot and Perplexity.</li>
+          <li>Each service has its own switch. "Also block browsers" extends the block to your browsers and extensions.</li>
+          <li>Rules last only while the app is running and are removed when it quits. "Start with Windows" brings it back at login.</li>
+          <li>It protects what leaves your own PC. Sites and services you haven't blocked work as usual.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ticker" aria-label="AI services GHOSTWALL_x can block">
+      <div class="row" id="ticker"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap story">
+      <div>
+        <div class="eyebrow">Why it exists</div>
+        <h2 class="rv">Your data should <em>stay</em> yours.</h2>
+      </div>
+      <div class="body rv">
+        <p>More and more of the software on your computer talks to AI services in the background, and it rarely asks first. Once your data leaves your machine, it's out of your hands.</p>
+        <p><strong>GHOSTWALL_x gives that control back.</strong> You can't feel at home on a machine that reports on you.</p>
+        <div class="facts">
+          <div><b>Windows</b>First platform</div>
+          <div><b>More planned</b>Other platforms</div>
+          <div><b>Rust · Tauri · Svelte</b>Built with</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="waitlist">
+    <div class="wrap">
+      <div class="panel">
+        <div>
+          <h2>Go <em>invisible</em> first.</h2>
+          <p>Join the waitlist for early access to the GHOSTWALL_x beta and pre-sale pricing.</p>
+        </div>
+        <form class="wl" novalidate>
+          <fieldset class="picks"><legend>Send me updates on</legend><label class="pick"><input type="checkbox" name="products" value="nero" id="pick-nero"><span>Project Nero</span></label><label class="pick"><input type="checkbox" name="products" value="ghostwall" id="pick-ghostwall" checked><span>GHOSTWALL_x</span></label><label class="pick"><input type="checkbox" name="products" value="social" id="pick-social"><span>Social</span></label></fieldset>
+          <label for="email">Email address</label>
+          <div class="field">
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <button type="submit">Notify me</button>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sigil" aria-label="Lazarai mark">
+    <div class="spin">
+      <div class="halo" aria-hidden="true"></div>
+      <svg viewBox="0 0 100 135" fill="none" aria-hidden="true"><path d="M50 6v123M18 44h64" stroke="#0F4DB8" stroke-width="6" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 100 135" fill="none" aria-hidden="true"><path d="M50 6v123M18 44h64" stroke="#1F6FEB" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="44" r="15" stroke="#0A1A2F" stroke-width="4" fill="#FAFCFF"/></svg>
+    </div>
+    <p>Called back · Lazarai</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Lazarai · lazarai.io</span>
+    <nav class="foot-links" aria-label="Footer"><a href="/nero">Project Nero</a><a href="/ghostwall">GHOSTWALL_x</a><a href="/social">Social</a><a href="/about">About</a><a href="#waitlist">Waitlist</a></nav>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

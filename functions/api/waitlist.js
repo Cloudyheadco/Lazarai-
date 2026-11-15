@@ -1,12 +1,18 @@
 // Cloudflare Pages Function: /api/waitlist
-// POST  { email }            -> saves the email to the WAITLIST KV namespace
-// GET   ?format=csv|json     -> exports the list (requires header: Authorization: Bearer <ADMIN_TOKEN>)
+// POST  { email, products: ["nero","ghostwall","social"] }  -> saves the signup to the WAITLIST KV namespace
+// GET   ?format=csv|json&product=nero                         -> exports the list (requires header: Authorization: Bearer <ADMIN_TOKEN>)
+//
+// One list serves every product. Each signup records which products the person asked about.
+// Signing up again with the same email adds the new products to the ones already saved.
 //
 // Bindings (set in Cloudflare dashboard > your Pages project > Settings):
 //   WAITLIST     KV namespace binding
 //   ADMIN_TOKEN  environment variable (secret) used to export the list
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PRODUCTS = ["nero", "ghostwall", "social"];
+// Signups from before products existed were all for GHOSTWALL_x.
+const LEGACY_PRODUCTS = ["ghostwall"];
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -14,6 +20,14 @@ function json(body, status = 200) {
     headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
 }
+
+function cleanProducts(value) {
+  const raw = Array.isArray(value) ? value : String(value || "").split(",");
+  const picked = raw.map((v) => String(v).trim().toLowerCase());
+  return PRODUCTS.filter((p) => picked.includes(p));
+}
+
+const productsOf = (row) => (Array.isArray(row.products) ? row.products : LEGACY_PRODUCTS);
 
 export async function onRequestPost({ request, env }) {
   if (!env.WAITLIST) {
@@ -26,7 +40,9 @@ export async function onRequestPost({ request, env }) {
     if (type.includes("application/json")) {
       data = await request.json();
     } else {
-      data = Object.fromEntries(await request.formData());
+      const fd = await request.formData();
+      data = Object.fromEntries(fd);
+      data.products = fd.getAll("products");
     }
   } catch {
     return json({ error: "That request couldn't be read. Refresh the page and try again." }, 400);
@@ -40,6 +56,11 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Enter a full email address, like you@example.com." }, 400);
   }
 
+  const products = cleanProducts(data.products);
+  if (!products.length) {
+    return json({ error: "Pick at least one product to hear about." }, 400);
+  }
+
   // Basic rate limit: 5 signups per IP per hour.
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   const rateKey = `rate:${ip}`;
@@ -50,19 +71,27 @@ export async function onRequestPost({ request, env }) {
   await env.WAITLIST.put(rateKey, String(hits + 1), { expirationTtl: 3600 });
 
   const key = `email:${email}`;
-  if (await env.WAITLIST.get(key)) return json({ ok: true, already: true });
+  const existing = await env.WAITLIST.get(key);
+  if (existing) {
+    let row;
+    try { row = JSON.parse(existing); } catch { row = { email }; }
+    const merged = PRODUCTS.filter((p) => productsOf(row).includes(p) || products.includes(p));
+    await env.WAITLIST.put(key, JSON.stringify({ ...row, products: merged, updated: new Date().toISOString() }));
+    return json({ ok: true, already: true, products: merged });
+  }
 
   await env.WAITLIST.put(
     key,
     JSON.stringify({
       email,
+      products,
       joined: new Date().toISOString(),
       country: request.cf?.country || null,
       source: new URL(request.url).hostname,
     })
   );
 
-  return json({ ok: true });
+  return json({ ok: true, products });
 }
 
 export async function onRequestGet({ request, env }) {
@@ -72,25 +101,29 @@ export async function onRequestGet({ request, env }) {
   }
   if (!env.WAITLIST) return json({ error: "WAITLIST binding is missing." }, 503);
 
-  const rows = [];
+  let rows = [];
   let cursor;
   do {
     const page = await env.WAITLIST.list({ prefix: "email:", cursor });
     for (const k of page.keys) {
       const v = await env.WAITLIST.get(k.name);
-      if (v) rows.push(JSON.parse(v));
+      if (!v) continue;
+      const row = JSON.parse(v);
+      rows.push({ ...row, products: productsOf(row) });
     }
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
 
-  rows.sort((a, b) => a.joined.localeCompare(b.joined));
+  const params = new URL(request.url).searchParams;
+  const only = params.get("product");
+  if (only) rows = rows.filter((r) => r.products.includes(only));
+  rows.sort((a, b) => String(a.joined).localeCompare(String(b.joined)));
 
-  const format = new URL(request.url).searchParams.get("format");
-  if (format === "json") return json({ count: rows.length, signups: rows });
+  if (params.get("format") === "json") return json({ count: rows.length, signups: rows });
 
   const esc = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
-  const csv = ["email,joined,country,source"]
-    .concat(rows.map((r) => [r.email, r.joined, r.country, r.source].map(esc).join(",")))
+  const csv = ["email,products,joined,country,source"]
+    .concat(rows.map((r) => [r.email, r.products.join(" "), r.joined, r.country, r.source].map(esc).join(",")))
     .join("\n");
   return new Response(csv, {
     headers: {
