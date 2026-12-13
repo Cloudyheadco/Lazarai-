@@ -1,0 +1,7 @@
+# Project Nero: the seals never go in GitHub
+seals.sql
+
+# local tools and Mac files
+.wrangler/
+node_modules/
+.DS_Store

@@ -1,0 +1,13 @@
+# Project Nero world feed. Deploy from this folder with:  npx wrangler deploy
+name = "nero-world-feed"
+main = "src/index.js"
+compatibility_date = "2026-06-01"
+
+# a couple of minutes after each GDELT file is published
+[triggers]
+crons = ["2,17,32,47 * * * *"]
+
+[[d1_databases]]
+binding = "NERO_DB"
+database_name = "nero"
+database_id = "3c298892-0c37-43a2-9f56-8f7ec74c5c52"

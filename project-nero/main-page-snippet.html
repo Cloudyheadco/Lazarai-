@@ -1,0 +1,85 @@
+<!--
+  Project Nero: pieces for the main page (public/index.html).
+  Copy each piece into place by hand. Nothing in this file is served on its own.
+-->
+
+
+<!-- 1. NAV: add next to your other nav links -->
+<a href="/nero/">Project Nero</a>
+
+
+<!-- 2. SECTION: paste where the doorway should sit, for example after the GHOSTWALL_x section -->
+<section id="nero" class="nero-door" aria-labelledby="nero-door-title">
+  <a class="nero-door__window" href="/nero/" aria-label="Enter Project Nero">
+    <canvas class="nero-door__net" aria-hidden="true"></canvas>
+  </a>
+  <div class="nero-door__words">
+    <p class="nero-door__kicker">Wonder</p>
+    <h2 id="nero-door-title" class="nero-door__title">Project Nero</h2>
+    <p class="nero-door__line">There is room for one more.</p>
+    <a class="nero-door__enter" href="/nero/">enter</a>
+  </div>
+</section>
+
+<style>
+  .nero-door { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; align-items: center; max-width: 1100px; margin: 96px auto; padding: 0 24px; }
+  .nero-door__window { position: relative; display: block; aspect-ratio: 16 / 10; background: #07080d; border-radius: 6px; overflow: hidden; }
+  .nero-door__net { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .nero-door__kicker { margin: 0 0 8px; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.7; }
+  .nero-door__title { margin: 0 0 12px; }
+  .nero-door__line { margin: 0 0 24px; }
+  .nero-door__enter { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid currentColor; text-decoration: none; letter-spacing: 0.12em; }
+  @media (max-width: 720px) { .nero-door { grid-template-columns: 1fr; margin: 64px auto; } }
+</style>
+
+<script>
+  // a small window onto the network: one cluster, breathing every 7.83 seconds
+  (function () {
+    var cv = document.querySelector('.nero-door__net');
+    if (!cv) return;
+    var ctx = cv.getContext('2d');
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pts = [], lines = [], a = 22, seed = 4417;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var j = -6; j <= 6; j++) for (var i = -12; i <= 12; i++) {
+      if (((i - j) % 3 + 3) % 3 === 0) continue;
+      var x = (i + j * 0.5) * a, y = j * a * 0.866;
+      var r = Math.hypot(x, y), ang = Math.atan2(y, x);
+      if (r > 150 * (0.8 + 0.2 * Math.sin(ang * 3 + 1)) || rnd() < 0.06) continue;
+      pts.push({ x: x + (rnd() - 0.5) * 6, y: y + (rnd() - 0.5) * 6, k: i + ',' + j, ph: rnd() * 6.28 });
+    }
+    var at = {}; pts.forEach(function (p, n) { at[p.k] = n; });
+    pts.forEach(function (p, n) {
+      var ij = p.k.split(',').map(Number);
+      [[1, 0], [0, 1], [1, -1]].forEach(function (d) {
+        var o = at[(ij[0] + d[0]) + ',' + (ij[1] + d[1])];
+        if (o !== undefined && rnd() > 0.1) lines.push([n, o]);
+      });
+    });
+    function draw(ms) {
+      var w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#07080d'; ctx.fillRect(0, 0, w, h);
+      var t = calm ? 0 : ms / 1000, b = (Math.sin(t * 2 * Math.PI / 7.83) + 1) / 2;
+      var s = Math.min(w, h) / 360 * (1 + 0.04 * b), cx = w / 2, cy = h / 2;
+      var P = pts.map(function (p) {
+        return [cx + (p.x + 2 * Math.sin(t * 0.4 + p.ph)) * s, cy + (p.y + 2 * Math.cos(t * 0.3 + p.ph)) * s];
+      });
+      ctx.strokeStyle = 'rgba(220,222,240,' + (0.28 + 0.3 * b).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      lines.forEach(function (l) { ctx.moveTo(P[l[0]][0], P[l[0]][1]); ctx.lineTo(P[l[1]][0], P[l[1]][1]); });
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(236,238,248,' + (0.6 + 0.4 * b).toFixed(3) + ')';
+      P.forEach(function (p) { ctx.beginPath(); ctx.arc(p[0], p[1], 1.6, 0, 6.283); ctx.fill(); });
+      if (!calm) requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  })();
+</script>
+
+
+<!-- 3. FOOTER: the credit GDELT's terms ask for, and one plain privacy line -->
+<p class="footer-note">Project Nero listens to the world through <a href="https://www.gdeltproject.org/">The GDELT Project</a>.</p>
+<p class="footer-note">Project Nero remembers your place in it with an anonymous number saved in your browser. It does not store your name, email or IP address.</p>

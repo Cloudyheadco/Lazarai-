@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Nero</title>
+<meta name="description" content="there is room for one more.">
+<meta property="og:title" content="Project Nero">
+<meta property="og:description" content="there is room for one more.">
+<meta name="theme-color" content="#07080d">
+<link rel="preload" href="/nero/enter/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Plex';src:url(/nero/enter/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Plex';src:url(/nero/enter/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#07080d;overflow:hidden}
+[hidden]{display:none !important}
+.room{position:relative;width:100%;height:100vh;height:100dvh;min-height:480px;overflow:hidden;background:#07080d;color:#e4e6f2;font-family:'Plex',ui-monospace,Menlo,monospace}
+#net{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:8px 24px 8px 12px;pointer-events:none}
+.mark{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#9aa0b4;font-size:12px;letter-spacing:.42em;text-decoration:none}
+.mark:hover{color:#e4e6f2}
+.read{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-top:14px;font-size:12px;letter-spacing:.16em;color:#9aa0b4}
+.test{position:absolute;top:60px;left:16px;right:16px;max-width:340px;padding:16px;background:#0b0d14;border:1px solid #2a2e3d;display:flex;flex-direction:column;gap:8px}
+.test label,.small{font-size:11px;letter-spacing:.14em;color:#9aa0b4}
+.test input{width:100%;height:44px;margin:0;accent-color:#9fb0ff}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.spread{display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.08em;color:#9aa0b4}
+.stack{position:absolute;left:0;bottom:0;display:flex;flex-direction:column;gap:12px;padding:16px 20px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:440px}
+.card{display:flex;flex-direction:column;gap:8px;padding:10px 10px 14px 14px;background:rgba(11,13,20,.92);border:1px solid #2a2e3d}
+.card.found{border-color:#9fb0ff}
+.card.whole{border-color:#d6aa62}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.x{min-width:44px;min-height:44px;background:transparent;border:0;color:#e4e6f2;font:inherit;font-size:16px;cursor:pointer}
+.body{font-size:14px;line-height:1.6;color:#eceef8}
+.secret{white-space:pre-line}
+.gold{color:#d6aa62}
+.note{font-size:12px;line-height:1.5;letter-spacing:.04em;color:#d6aa62}
+.btn{min-height:44px;padding:0 16px;background:rgba(7,8,13,.7);border:1px solid #3a3f52;color:#e4e6f2;font:inherit;font-size:12px;letter-spacing:.08em;cursor:pointer}
+.btn.gold{border-color:#d6aa62;color:#d6aa62;background:transparent}
+.hint{margin:0;font-size:13px;line-height:1.5;letter-spacing:.08em;color:#9aa0b4}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 14px;background:rgba(7,8,13,.72)}
+.counts div{display:flex;flex-direction:column;gap:4px}
+.counts b{font-weight:400;font-size:17px}
+.counts span{font-size:11px;letter-spacing:.1em;color:#9aa0b4}
+.sev{color:#f08a98}.rep{color:#d6aa62}.disc{color:#eceef8}
+:focus-visible{outline:1px solid #9fb0ff;outline-offset:2px}
+</style>
+</head>
+<body>
+<!-- whoever wrote this before me left it running -->
+<!-- do not follow node 4417 -->
+<!-- it is not the network that is damaged -->
+<!-- 7.83 -->
+<!-- nero keeps watch. not everywhere. -->
+<!-- 48 52.6 / 123 23.6 -->
+<!-- many are sealed. not all of them have doors. -->
+<main class="room">
+  <canvas id="net" role="img" aria-label="An endless three-dimensional network of clustered connections drifting past. Connections form and break as you watch. Badly damaged regions glow a fading red."></canvas>
+
+  <div class="top">
+    <a id="mark" class="mark" href="/">LAZARAI</a>
+    <div class="read" aria-live="off">
+      <span>depth <span id="depth">00</span></span>
+      <span><span id="hz">7.83</span> Hz</span>
+    </div>
+  </div>
+
+  <div id="test" class="test" hidden>
+    <label for="bias">TEST OFFSET · 0 IS THE REAL READING · PREVIEW ONLY</label>
+    <input id="bias" type="range" min="-90" max="50" step="1" value="0">
+    <div class="spread"><span>calmer</span><span id="bias-label">0.00</span><span>harsher</span></div>
+    <div class="row" style="padding-top:8px;border-top:1px solid #2a2e3d">
+      <span class="small" style="flex:1 1 100%">VISITORS · <span id="visitors">0</span></span>
+      <button id="heal" type="button" class="btn gold">heal everything (test)</button>
+      <button id="call" type="button" class="btn gold">call nero (test)</button>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div id="done" class="card whole" hidden>
+      <div class="head"><span style="font-size:20px;color:#eceef8">it is whole.</span><button id="close-done" type="button" class="x" aria-label="Close">×</button></div>
+      <span id="done-2" class="body"></span>
+      <span id="done-3" class="body gold"></span>
+    </div>
+
+    <div id="nero" class="card" hidden>
+      <div class="head"><span class="small" style="letter-spacing:.3em">NERO</span><button id="close-nero" type="button" class="x" aria-label="Close">×</button></div>
+      <span id="nero-text" class="body"></span>
+    </div>
+
+    <div id="secret" class="card found" role="status" aria-live="polite" hidden>
+      <div class="head"><span></span><button id="close-secret" type="button" class="x" aria-label="Close">×</button></div>
+      <span id="secret-text" class="body secret"></span>
+    </div>
+
+    <div id="node" class="card" hidden>
+      <div class="head"><span id="node-head" class="small"></span><button id="close-node" type="button" class="x" aria-label="Close">×</button></div>
+      <span id="node-threads" class="body" style="font-size:13px" hidden></span>
+      <span id="node-note" class="note" hidden></span>
+      <div class="row">
+        <button id="repair" type="button" class="btn gold" hidden>attempt repair</button>
+        <button id="deeper" type="button" class="btn" hidden>go deeper</button>
+      </div>
+    </div>
+
+    <p id="hint" class="hint">touch a node. drag to turn it.</p>
+
+    <div class="counts">
+      <div><b id="cnt-sev" class="sev">0</b><span>severed</span></div>
+      <div><b id="cnt-rep" class="rep">0</b><span>repaired</span></div>
+      <div><b id="cnt-disc" class="disc">0</b><span>discovered</span></div>
+    </div>
+
+    <div id="nav" class="row" hidden>
+      <button id="ascend" type="button" class="btn">ascend</button>
+      <button id="surface" type="button" class="btn">surface</button>
+    </div>
+  </div>
+</main>
+<script src="/nero/enter/nero.js" defer></script>
+</body>
+</html>
