@@ -406,9 +406,12 @@
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok){
           const saved = list((data.products || products).map(p => NAMES[p] || p));
-          msg.textContent = data.already
-            ? (form.dataset.already || "You were already on the list. You'll now hear about " + saved + '.')
-            : (form.dataset.ok || "You're on the list for " + saved + '.');
+          // "repeat" = nothing new was added for this email. Someone on another list who joins this one is new here.
+          const added = Array.isArray(data.added) ? data.added : (data.already ? [] : products);
+          const repeat = data.already && !added.some(p => products.includes(p));
+          msg.textContent = repeat
+            ? (form.dataset.already || "You're already on the list for " + saved + '.')
+            : (form.dataset.ok || (data.already ? "You're now on the list for " + saved + '.' : "You're on the list for " + saved + '.'));
           email.value = '';
         } else {
           fail(data.error || 'Something went wrong on our end. Try again in a minute.');

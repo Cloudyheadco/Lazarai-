@@ -129,7 +129,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     await env.WAITLIST.put(key, JSON.stringify({ ...row, products: merged, updated: new Date().toISOString() }));
     const added = merged.filter((p) => !productsOf(row).includes(p));
     waitUntil(alert(env, added, false));
-    return json({ ok: true, already: true, products: merged });
+    return json({ ok: true, already: true, added, products: merged });
   }
 
   await env.WAITLIST.put(
@@ -144,7 +144,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   );
 
   waitUntil(alert(env, products, true));
-  return json({ ok: true, products });
+  return json({ ok: true, added: products, products });
 }
 
 export async function onRequestGet({ request, env }) {
