@@ -386,13 +386,14 @@
   if (form){
     const email = form.querySelector('input[type="email"]'), msg = form.querySelector('.msg');
     const btn = form.querySelector('button[type="submit"]'), hp = form.querySelector('input[name="company"]');
-    const NAMES = {nero: 'Project Nero', ghostwall: 'GHOSTWALL_x', social: 'Social'};
+    const NAMES = {nero: 'Project Nero', ghostwall: 'GHOSTWALL_x', social: 'Social', founders: 'Founding Members'};
+    const label = form.dataset.label || 'Notify me';
     const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
     const fail = text => { msg.className = 'msg err'; msg.textContent = text; };
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const value = email.value.trim();
-      const products = [...form.querySelectorAll('input[name="products"]:checked')].map(i => i.value);
+      const products = [...form.querySelectorAll('input[name="products"]:checked, input[type="hidden"][name="products"]')].map(i => i.value);
       if (!products.length) return fail('Pick at least one product to hear about.');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return fail('Enter a full email address, like you@example.com.');
       btn.disabled = true; btn.textContent = 'Joining…'; msg.className = 'msg'; msg.textContent = '';
@@ -405,7 +406,9 @@
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok){
           const saved = list((data.products || products).map(p => NAMES[p] || p));
-          msg.textContent = data.already ? "You were already on the list. You'll now hear about " + saved + '.' : "You're on the list for " + saved + '.';
+          msg.textContent = data.already
+            ? (form.dataset.already || "You were already on the list. You'll now hear about " + saved + '.')
+            : (form.dataset.ok || "You're on the list for " + saved + '.');
           email.value = '';
         } else {
           fail(data.error || 'Something went wrong on our end. Try again in a minute.');
@@ -413,7 +416,7 @@
       } catch (err) {
         fail("Signups only work on the live site. This preview can't reach the server.");
       } finally {
-        btn.disabled = false; btn.textContent = 'Notify me';
+        btn.disabled = false; btn.textContent = label;
       }
     });
   }

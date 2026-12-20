@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Founding Members · Lazarai</title>
+<meta name="description" content="Become one of Lazarai's first 250 Founding Members: every paid Lazarai product while you're a member, early access, and a locked-in price.">
+<link rel="canonical" href="https://lazarai.io/founders">
+<meta property="og:site_name" content="Lazarai">
+<meta property="og:title" content="Founding Members · Lazarai">
+<meta property="og:description" content="Become one of Lazarai's first 250 Founding Members: every paid Lazarai product while you're a member, early access, and a locked-in price.">
+<meta property="og:url" content="https://lazarai.io/founders">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="night" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><b class="cursor-glow" id="glow"></b></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="mark" href="/" aria-label="Lazarai home">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M42 14v176" stroke="#1F6FEB" stroke-width="11"/><path d="M14 60h56" stroke="#1F6FEB" stroke-width="11"/><circle cx="42" cy="60" r="13" fill="#FAFCFF" stroke="#0A1A2F" stroke-width="6"/><polygon fill="#0A1A2F" points="74,190 80,130 94,98 96,92 98,22 120,80 132,82 142,93 180,103 187,110 185,119 176,123 166,131 138,135 124,147 122,190"/><polygon fill="#1C3150" points="94,98 120,80 132,82 142,93 138,135 124,147 110,112"/><polygon fill="#13243D" points="142,93 180,103 176,123 138,135"/><polygon fill="#13243D" points="80,130 94,98 110,112 124,147 122,190 74,190"/><polygon fill="#5A9BFF" points="124,88 134,85 131,92"/><polygon fill="#5A9BFF" points="148,121 177,122 166,131 142,133"/><polygon fill="#5A9BFF" points="122,160 123,149 138,136"/><polygon fill="#0A1A2F" points="180,103 187,110 185,119 179,117"/><polygon fill="#FAFCFF" points="131,98 138,94 146,98 138,101"/><polygon fill="#FAFCFF" opacity=".85" points="101,40 113,77 103,84"/></svg>
+      LAZARAI
+    </a>
+    <ul id="menu">
+      <li><a href="/nero">Project Nero</a></li>
+      <li><a href="/ghostwall">GHOSTWALL_x</a></li>
+      <li><a href="/social">Social</a></li>
+      <li><a href="/founders" aria-current="page">Founders</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <a class="cta" href="#plans">Join</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero sub" id="hero">
+    <div class="wrap">
+      <div class="eyebrow">Founding Members</div>
+      <h1><span class="line"><span>Be here at</span></span><span class="line"><span>the <em>beginning.</em></span></span></h1>
+      <p class="lede">Lazarai is just getting started. Founding Members back the work now, and get every paid thing we make for as long as they're members.</p>
+      <div class="meta"><span class="status">First 250 only</span><span class="status plain">Price locked for life</span></div>
+      <div class="actions"><a class="btn" href="#plans">See the plans <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="#perks">What founders get</a></div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <div class="plans">
+        <article class="plan rv">
+          <div class="plan-top"><span class="step">Monthly</span></div>
+          <div class="price"><b>$8</b><span>per month</span></div>
+          <p>Cancel anytime.</p>
+          <a class="btn ghost" data-plan="monthly" href="#waitlist"><span class="lbl">Reserve my spot</span> <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+        <article class="plan best rv">
+          <div class="plan-top"><span class="step">Yearly</span><span class="tag">2 months free</span></div>
+          <div class="price"><b>$80</b><span>per year</span></div>
+          <p>About $6.67 a month.</p>
+          <a class="btn" data-plan="yearly" href="#waitlist"><span class="lbl">Reserve my spot</span> <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <p class="plans-note rv">Your price stays the same for as long as you stay a member. When all 250 founding spots are taken, these prices are gone.</p>
+      <p class="plans-note rv" data-when="reserve">Memberships open soon. Reserving is free, and we'll email you first when they do.</p>
+    </div>
+  </section>
+
+  <section id="perks">
+    <div class="vital" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="base" d="M0 30H430l14-5 12 5h10l9-24 12 44 10-30 8 10H640l14-5 12 5h10l9-24 12 44 10-30 8 10H1200"/><path class="beat" d="M0 30H430l14-5 12 5h10l9-24 12 44 10-30 8 10H640l14-5 12 5h10l9-24 12 44 10-30 8 10H1200"/></svg></div>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">What founders get</div>
+          <h2 class="rv">Everything we make, <em>first.</em></h2>
+        </div>
+        <p class="rv">Anyone can still buy a single Lazarai product on its own. Founders get all of them, and a hand in what comes next.</p>
+      </div>
+      <div class="cards3 perks">
+        <article class="card3 rv"><span class="step">01</span><h3>Every paid product, included.</h3><p>Everything Lazarai sells is yours while you're a member, starting with GHOSTWALL_x.</p></article>
+        <article class="card3 rv"><span class="step">02</span><h3>First through every door.</h3><p>Betas and early builds before anyone else, and a first look at what's new inside Project Nero.</p></article>
+        <article class="card3 rv"><span class="step">03</span><h3>Your name, saved.</h3><p>A reserved username and a founder badge on Social, before it opens to everyone.</p></article>
+        <article class="card3 rv"><span class="step">04</span><h3>A say in what's next.</h3><p>Vote on what we build next, and get a short dev log every month.</p></article>
+        <article class="card3 rv"><span class="step">05</span><h3>On the wall.</h3><p>Your name on the founders wall here on lazarai.io, if you want it there.</p></article>
+        <article class="card3 rv"><span class="step">06</span><h3>Yours to keep.</h3><p>After 12 months as a member, you keep what you've unlocked, even if you cancel.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="vital" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="base" d="M0 30H430l14-5 12 5h10l9-24 12 44 10-30 8 10H640l14-5 12 5h10l9-24 12 44 10-30 8 10H1200"/><path class="beat" d="M0 30H430l14-5 12 5h10l9-24 12 44 10-30 8 10H640l14-5 12 5h10l9-24 12 44 10-30 8 10H1200"/></svg></div>
+    <div class="wrap quiet">
+      <p class="rv">The founders wall is empty. <em>Yours could be the first name on it.</em></p>
+      <small>Founders wall · 250 spots</small>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Straight answers</div>
+          <h2 class="rv">Before you <em>join.</em></h2>
+        </div>
+        <p class="rv">No fine print. If something here isn't clear, it should be.</p>
+      </div>
+      <div class="faq rv">
+        <details>
+          <summary>What am I paying for right now?</summary>
+          <p>Early support. Lazarai's products are still being built, so you're funding that work and getting in first. We won't promise launch dates we can't keep.</p>
+        </details>
+        <details data-when="reserve">
+          <summary>Does reserving cost anything?</summary>
+          <p>No. Reserving just puts your email on the founders list. When memberships open, you'll hear first and can decide then.</p>
+        </details>
+        <details>
+          <summary>Can I cancel?</summary>
+          <p>Anytime. Monthly members stop at the end of the month they're in, yearly members at the end of their year.<span data-when="open"> You can cancel or update your card yourself from the link in your receipt, or <a data-portal href="#">manage your membership here</a>.</span></p>
+        </details>
+        <details>
+          <summary>What happens if I cancel?</summary>
+          <p>Your founding price ends with your membership. If you've been a member for at least 12 months, you keep what you've unlocked.</p>
+        </details>
+        <details>
+          <summary>Can I still buy just one product?</summary>
+          <p>Yes. Every paid Lazarai product will also be sold on its own. Membership is for people who want all of it, and want to help build it.</p>
+        </details>
+        <details>
+          <summary>What do you do with my information?</summary>
+          <p>As little as possible. Payments go through Stripe, so we never see your card number. We keep your email so we can send you your membership and updates, and that's it.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="waitlist">
+    <div class="wrap">
+      <div class="panel">
+        <div data-when="reserve">
+          <h2>Claim a <em>founding</em> spot.</h2>
+          <p>Memberships open soon. Reserve now and we'll email you first. It's free, and you decide when they open.</p>
+        </div>
+        <form class="wl" novalidate data-when="reserve" data-label="Reserve" data-ok="Your spot is reserved. We'll email you first when memberships open." data-already="You're already on the founders list. We'll email you first when memberships open.">
+          <input type="hidden" name="products" value="founders">
+          <label for="email">Email address</label>
+          <div class="field">
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <button type="submit">Reserve</button>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="msg" role="status" aria-live="polite"></p>
+        </form>
+        <div data-when="open">
+          <h2>Join the <em>first 250.</em></h2>
+          <p>Pick monthly or yearly. Checkout is handled by Stripe.</p>
+        </div>
+        <div class="join-plans" data-when="open">
+          <a class="btn" data-plan="yearly" href="#plans"><span class="lbl">Yearly · $80</span> <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost" data-plan="monthly" href="#plans"><span class="lbl">Monthly · $8</span> <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sigil" aria-label="Lazarai mark">
+    <div class="spin">
+      <div class="halo" aria-hidden="true"></div>
+      <svg viewBox="0 0 100 135" fill="none" aria-hidden="true"><path d="M50 6v123M18 44h64" stroke="#0F4DB8" stroke-width="6" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 100 135" fill="none" aria-hidden="true"><path d="M50 6v123M18 44h64" stroke="#1F6FEB" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="44" r="15" stroke="#0A1A2F" stroke-width="4" fill="#FAFCFF"/></svg>
+    </div>
+    <p>Called back · Lazarai</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Lazarai · lazarai.io</span>
+    <nav class="foot-links" aria-label="Footer"><a href="/nero">Project Nero</a><a href="/ghostwall">GHOSTWALL_x</a><a href="/social">Social</a><a href="/founders">Founders</a><a href="/about">About</a></nav>
+  </div>
+</footer>
+
+<script>
+/* ===== Founding Members checkout =====
+   1. In Stripe, make two Payment Links (one monthly, one yearly) and copy each link.
+   2. Paste them between the quotes below, then push. The page switches from
+      "Reserve my spot" to real checkout buttons on its own.
+   3. Optional: paste your Stripe customer portal link into "portal" so members can
+      cancel or update their card themselves.
+   While monthly and yearly are both empty, the buttons reserve a spot on the founders list instead. */
+const FOUNDERS = {
+  monthly: "",
+  yearly:  "",
+  portal:  ""
+};
+(function(){
+  const ok = u => /^https:\/\/\S+$/.test(u || '');
+  if (!ok(FOUNDERS.monthly) && !ok(FOUNDERS.yearly)) return;
+  document.documentElement.classList.add('founders-open');
+  document.querySelectorAll('[data-plan]').forEach(a => {
+    const url = FOUNDERS[a.dataset.plan];
+    if (!ok(url)) { a.hidden = true; return; }
+    a.href = url;
+    const lbl = a.querySelector('.lbl');
+    if (lbl && a.closest('.plan')) lbl.textContent = 'Become a founder';
+  });
+  document.querySelectorAll('[data-portal]').forEach(a => {
+    if (ok(FOUNDERS.portal)) a.href = FOUNDERS.portal; else a.parentElement.replaceChildren(document.createTextNode(' You can cancel anytime from the link in your Stripe receipt.'));
+  });
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

@@ -57,3 +57,16 @@ npx wrangler pages dev public --kv WAITLIST
 
 Export the CSV above and import it into Buttondown (Subscribers → Import). Then either point the form at Buttondown, or keep this function and have it forward each signup to Buttondown's API.
 # Lazarai-
+
+## Founding Members (/founders)
+
+The page works in two modes:
+
+- **Reserve mode (now):** the buttons add people to the waitlist as `founders`. Export just them with
+  `curl -H "Authorization: Bearer YOUR_ADMIN_TOKEN" "https://lazarai.io/api/waitlist?product=founders" -o founders.csv`
+- **Checkout mode:** in Stripe, create two Payment Links (choose "Sell a subscription"): $8/month and $80/year.
+  Paste them into the `FOUNDERS` block near the bottom of `public/founders/index.html` and push.
+  Every join button switches to Stripe checkout on its own.
+
+Optional: turn on Stripe's customer portal and paste its link into `portal`, so members can cancel or update their card themselves.
+In the portal settings, set cancellations to take effect at the end of the billing period (the FAQ promises this).

@@ -1,5 +1,5 @@
 // Cloudflare Pages Function: /api/waitlist
-// POST  { email, products: ["nero","ghostwall","social"] }  -> saves the signup to the WAITLIST KV namespace
+// POST  { email, products: ["nero","ghostwall","social","founders"] }  -> saves the signup to the WAITLIST KV namespace
 // GET   ?format=csv|json&product=nero                         -> exports the list (requires header: Authorization: Bearer <ADMIN_TOKEN>)
 //
 // One list serves every product. Each signup records which products the person asked about.
@@ -10,7 +10,8 @@
 //   ADMIN_TOKEN  environment variable (secret) used to export the list
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PRODUCTS = ["nero", "ghostwall", "social"];
+// "founders" = people who reserved a Founding Member spot on /founders.
+const PRODUCTS = ["nero", "ghostwall", "social", "founders"];
 // Signups from before products existed were all for GHOSTWALL_x.
 const LEGACY_PRODUCTS = ["ghostwall"];
 
