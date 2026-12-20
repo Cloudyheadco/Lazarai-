@@ -470,3 +470,10 @@ footer .wrap{align-items:center}
 @media (max-width:700px){.plans{grid-template-columns:minmax(0,1fr)}}
 /* home: founders invite */
 .invite .body .actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* contact */
+a.card3{text-decoration:none;color:inherit;transition:border-color .25s,transform .25s,box-shadow .25s}
+a.card3:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 24px 60px -36px rgba(31,111,235,.6)}
+a.card3 .go{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--blue);margin-top:6px}
+.contact-topics{padding-top:0}
+.copied{font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);min-height:1.4em;margin:14px 0 0}
