@@ -70,3 +70,16 @@ The page works in two modes:
 
 Optional: turn on Stripe's customer portal and paste its link into `portal`, so members can cancel or update their card themselves.
 In the portal settings, set cancellations to take effect at the end of the billing period (the FAQ promises this).
+
+## Telegram alerts for new signups
+
+Optional. Each new signup sends a Telegram message like "🐾 New founder reservation: #3 of 250". Alerts never include the person's email.
+
+1. In Telegram, message **@BotFather**, send `/newbot`, and follow the prompts. Copy the token it gives you. Don't paste it anywhere public.
+2. Open a chat with your new bot and send it any message (like "hi").
+3. In a browser, open `https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates` and find `"chat":{"id": ...}`. That number is your chat ID.
+4. Cloudflare → your Pages project → Settings → Variables and Secrets → add two **Secrets** (Production):
+   `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+5. Redeploy (Deployments → latest → Retry deployment).
+
+To turn alerts off, delete the two secrets and redeploy.

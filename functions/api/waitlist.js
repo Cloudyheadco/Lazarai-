@@ -8,6 +8,8 @@
 // Bindings (set in Cloudflare dashboard > your Pages project > Settings):
 //   WAITLIST     KV namespace binding
 //   ADMIN_TOKEN  environment variable (secret) used to export the list
+//   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID  optional secrets: send a Telegram alert for each new signup.
+//                Alerts never include the person's email address. Leave them unset to turn alerts off.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 // "founders" = people who reserved a Founding Member spot on /founders.
@@ -30,7 +32,54 @@ function cleanProducts(value) {
 
 const productsOf = (row) => (Array.isArray(row.products) ? row.products : LEGACY_PRODUCTS);
 
-export async function onRequestPost({ request, env }) {
+/* ---------- Telegram alerts ---------- */
+const LABELS = { nero: "Project Nero", ghostwall: "GHOSTWALL_x", social: "Social", founders: "Founding Members" };
+
+// Count saved signups, for everyone ("all") or one product. Only used the first time a counter is needed.
+async function countSaved(env, name) {
+  let n = 0, cursor;
+  do {
+    const page = await env.WAITLIST.list({ prefix: "email:", cursor });
+    for (const k of page.keys) {
+      const v = await env.WAITLIST.get(k.name);
+      if (!v) continue;
+      if (name === "all") { n++; continue; }
+      try { if (productsOf(JSON.parse(v)).includes(name)) n++; } catch {}
+    }
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  return n;
+}
+
+// Call after the signup is saved. Returns the new running total.
+async function bump(env, name) {
+  const key = `count:${name}`;
+  const saved = parseInt((await env.WAITLIST.get(key)) || "", 10);
+  const n = Number.isNaN(saved) ? await countSaved(env, name) : saved + 1;
+  await env.WAITLIST.put(key, String(n));
+  return n;
+}
+
+async function alert(env, added, isNew) {
+  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID || !added.length) return;
+  try {
+    const lines = [];
+    if (added.includes("founders")) lines.push(`🐾 New founder reservation: #${await bump(env, "founders")} of 250`);
+    const others = added.filter((p) => p !== "founders").map((p) => LABELS[p] || p);
+    if (others.length) lines.push(`${isNew ? "New waitlist signup" : "Waitlist update"}: ${others.join(", ")}`);
+    if (isNew) lines.push(`Total on the list: ${await bump(env, "all")}`);
+    const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: lines.join("\n") }),
+    });
+    if (!res.ok) console.log("Telegram alert failed:", res.status, await res.text());
+  } catch (err) {
+    console.log("Telegram alert failed:", err);
+  }
+}
+
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.WAITLIST) {
     return json({ error: "The waitlist isn't set up yet. Please try again later." }, 503);
   }
@@ -78,6 +127,8 @@ export async function onRequestPost({ request, env }) {
     try { row = JSON.parse(existing); } catch { row = { email }; }
     const merged = PRODUCTS.filter((p) => productsOf(row).includes(p) || products.includes(p));
     await env.WAITLIST.put(key, JSON.stringify({ ...row, products: merged, updated: new Date().toISOString() }));
+    const added = merged.filter((p) => !productsOf(row).includes(p));
+    waitUntil(alert(env, added, false));
     return json({ ok: true, already: true, products: merged });
   }
 
@@ -92,6 +143,7 @@ export async function onRequestPost({ request, env }) {
     })
   );
 
+  waitUntil(alert(env, products, true));
   return json({ ok: true, products });
 }
 
